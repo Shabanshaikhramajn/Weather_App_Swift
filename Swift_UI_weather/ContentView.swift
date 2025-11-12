@@ -9,7 +9,7 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             BackgroundView(
-                topColor: .blue, bottomColor:isNight ?  .blue : .black
+               isNight: $isNight
                 
             )
             
@@ -55,7 +55,9 @@ struct ContentView: View {
                 }
                 Spacer()
             }
+            
         }
+       
     }
 }
 
@@ -89,13 +91,15 @@ struct WeatherDayView: View {
 
 
 struct BackgroundView: View {
-    var topColor: Color
-    var bottomColor: Color
+  @Binding  var isNight : Bool
     var body: some View {
        
-        LinearGradient(gradient: Gradient(colors: [topColor, bottomColor]),
-                       startPoint: .topLeading, endPoint: .bottomTrailing)
-        .edgesIgnoringSafeArea(.all)
+//        LinearGradient(gradient: Gradient(colors: [isNight ? .blue : .black,  .green]),
+//                       startPoint: .topLeading, endPoint: .bottomTrailing)
+//        .edgesIgnoringSafeArea(.all)
+         ContainerRelativeShape()
+            .fill(isNight ? Color.black.gradient :    Color.blue.gradient)
+            .ignoresSafeArea()
     }
 }
 
@@ -115,13 +119,16 @@ struct MainWeatherStatusView: View {
     var body: some View {
         VStack(spacing:10){
             Image(systemName: imageName)
-                .renderingMode(.original)
+//                .symbolRenderingMode(.hierarchical )
                 .resizable()
+                .foregroundStyle(.mint)
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 180, height: 180)
         }
      
     }
 }
+
+
 
 
